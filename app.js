@@ -355,3 +355,6 @@ if (!location.pathname.startsWith("/admin")) {
   s.defer = true; s.src = "https://cloud.umami.is/script.js"; s.dataset.websiteId = "6872127d-a3e3-4932-9d57-fde85ff0bc00";
   document.head.appendChild(s);
 }
+
+// nouveau logo : force les navigateurs à recharger l'icône d'onglet gardée en cache
+document.querySelectorAll('link[rel~="icon"],link[rel="apple-touch-icon"]').forEach(l => { l.href = l.getAttribute("href").split("?")[0] + "?v=14"; });
