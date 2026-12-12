@@ -662,3 +662,6 @@ header.site::before{content:"";position:absolute;left:0;right:0;bottom:-6px;heig
 .intro-flash{fill:#fff3c4;transform-box:fill-box;transform-origin:center}
 @media (prefers-reduced-motion:reduce){.scene .sk-sun{opacity:1;transform:none;transition:none}}
 .intro-trail{fill:#ffd166;filter:drop-shadow(0 0 3px rgba(255,190,80,.8))}
+/* V14 · nouveau logo (œil + ligne bleue) */
+.logo-img{height:30px;width:auto;flex:none;display:block}
+.kicker::before{background:url("img/logo.png") center/contain no-repeat;width:42px;height:18px}
