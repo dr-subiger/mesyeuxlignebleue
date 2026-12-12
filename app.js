@@ -69,7 +69,7 @@ function chrome(site, page, opts = {}) {
   document.body.insertAdjacentHTML("afterbegin",
     (site.bandeau_actif && site.bandeau_texte ? `<div class="bandeau">${esc(site.bandeau_texte)}</div>` : "") +
     `<header class="site"><div class="wrap">
-      <a class="logo" href="index.html"><svg viewBox="0 0 40 16" aria-hidden="true"><path d="M1 13 C6 12 8 6 13 7 S20 2 24 3 S31 10 39 8"/></svg><span class="logo-txt"><b>Dr Laurent Subiger</b><span>Ophtalmologue · Belfort</span></span></a>
+      <a class="logo" href="index.html"><img src="img/logo.png" alt="" class="logo-img" width="64" height="28"><span class="logo-txt"><b>Dr Laurent Subiger</b><span>Ophtalmologue · Belfort</span></span></a>
       ${opts.noFooter ? `<a href="urgence.html" class="urg-head">Urgence</a>` : `<nav class="main" id="nav">${nav}</nav>`}
       <button class="confort-btn" id="confort" aria-pressed="false" title="Agrandir le texte et augmenter le contraste">Aa <span>Confort de lecture</span></button>
       ${opts.noFooter ? "" : `<button class="menu-btn" onclick="document.getElementById('nav').classList.toggle('open')" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`}
