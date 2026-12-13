@@ -357,4 +357,4 @@ if (!location.pathname.startsWith("/admin")) {
 }
 
 // nouveau logo : force les navigateurs à recharger l'icône d'onglet gardée en cache
-document.querySelectorAll('link[rel~="icon"],link[rel="apple-touch-icon"]').forEach(l => { l.href = l.getAttribute("href").split("?")[0] + "?v=14"; });
+document.querySelectorAll('link[rel~="icon"],link[rel="apple-touch-icon"]').forEach(l => { l.href = l.getAttribute("href").split("?")[0] + "?v=15"; });
