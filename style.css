@@ -665,3 +665,8 @@ header.site::before{content:"";position:absolute;left:0;right:0;bottom:-6px;heig
 /* V14 · nouveau logo (œil + ligne bleue) */
 .logo-img{height:30px;width:auto;flex:none;display:block}
 .kicker::before{background:url("img/logo.png") center/contain no-repeat;width:42px;height:18px}
+/* en-tête : le nom ne passe jamais sur deux lignes, le sous-titre se masque quand la place manque */
+header.site .logo{flex:none}
+.logo-txt b,.logo-txt>span{white-space:nowrap}
+@media (max-width:1560px){header.site .logo-txt>span{display:none}}
+@media (max-width:1360px) and (min-width:901px){.confort-btn span{display:none}}
