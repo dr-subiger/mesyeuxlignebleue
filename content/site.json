@@ -1,21 +1,46 @@
 {
-  "nom_cabinet": "Cabinet d'ophtalmologie du Dr Laurent Subiger",
-  "telephone": "03 84 27 59 99",
-  "adresse": "2 rue du Peintre Baumann",
-  "ville": "90000 Belfort",
-  "bandeau_actif": false,
-  "conges_debut": "",
-  "conges_fin": "",
+  "bandeau_actif": true,
+  "bandeau_texte": "Le cabinet sera fermé du 4 au 8 janvier 2027. Réouverture le mardi 12 janvier 2027. ",
+  "conges_debut": "2027-01-04",
+  "conges_fin": "2027-01-08",
   "conges_texte": "",
-  "bandeau_texte": "Le cabinet sera fermé du 22 au 31 décembre. Réouverture le mardi 2 janvier.",
+  "telephone": "03 84 27 59 99",
   "horaires": [
-    { "jour": "Lundi", "matin": "Fermé", "apres_midi": "" },
-    { "jour": "Mardi", "matin": "8h00 – 12h00", "apres_midi": "14h00 – 18h00" },
-    { "jour": "Mercredi", "matin": "8h00 – 12h00", "apres_midi": "14h00 – 18h00" },
-    { "jour": "Jeudi", "matin": "8h00 – 12h00", "apres_midi": "14h00 – 18h00" },
-    { "jour": "Vendredi", "matin": "8h00 – 12h00", "apres_midi": "14h00 – 18h00" },
-    { "jour": "Samedi", "matin": "8h00 – 12h00", "apres_midi": "Fermé" },
-    { "jour": "Dimanche", "matin": "Fermé", "apres_midi": "" }
+    {
+      "jour": "Lundi",
+      "matin": "Fermé",
+      "apres_midi": ""
+    },
+    {
+      "jour": "Mardi",
+      "matin": "8h00 – 12h00",
+      "apres_midi": "14h00 – 18h00"
+    },
+    {
+      "jour": "Mercredi",
+      "matin": "8h00 – 12h00",
+      "apres_midi": "14h00 – 18h00"
+    },
+    {
+      "jour": "Jeudi",
+      "matin": "8h00 – 12h00",
+      "apres_midi": "14h00 – 18h00"
+    },
+    {
+      "jour": "Vendredi",
+      "matin": "8h00 – 12h00",
+      "apres_midi": "14h00 – 18h00"
+    },
+    {
+      "jour": "Samedi",
+      "matin": "8h00 – 12h00",
+      "apres_midi": "Fermé"
+    },
+    {
+      "jour": "Dimanche",
+      "matin": "Fermé",
+      "apres_midi": ""
+    }
   ],
   "rdv_texte": "Les rendez-vous se prennent uniquement par téléphone, auprès de Nathalie, aux heures d'ouverture du cabinet.",
   "rdv_a_apporter": [
@@ -27,7 +52,6 @@
   ],
   "rdv_dilatation": "Certains examens nécessitent de dilater la pupille : la vue reste floue et éblouie pendant quelques heures. Ne conduisez pas après l'examen et venez accompagné si possible.",
   "acces_texte": "Le cabinet est de plain-pied et accessible aux personnes à mobilité réduite grâce à une rampe d'accès.",
-  "acces_bus": "Réseau de bus Optymo : calculez votre itinéraire sur optymo.fr.",
   "urgence_15": [
     "Perte brutale de la vue, d'un œil ou des deux",
     "Produit chimique dans l'œil (après rinçage)",
@@ -36,5 +60,9 @@
   ],
   "urgence_hopital_nom": "Urgences de l'Hôpital Nord Franche-Comté",
   "urgence_hopital_adresse": "100 route de Moval, 90400 Trévenans",
-  "urgence_hopital_tel": "03 84 98 20 20"
+  "urgence_hopital_tel": "03 84 98 20 20",
+  "nom_cabinet": "Cabinet d'ophtalmologie du Dr Laurent Subiger",
+  "adresse": "2 rue du Peintre Baumann",
+  "ville": "90000 Belfort",
+  "acces_bus": "Réseau de bus Optymo : calculez votre itinéraire sur optymo.fr."
 }
