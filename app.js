@@ -33,7 +33,24 @@ function videoEmbed(url) {
 }
 
 const DAYS = ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"];
+// Congés : bandeau dès 14 jours avant, cabinet fermé du premier au dernier jour inclus.
+const ymd = v => { const m = String(v || "").match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? new Date(+m[1], m[2] - 1, +m[3]) : null; };
+const frDate = (d, wd) => d.toLocaleDateString("fr-FR", wd ? { weekday: "long", day: "numeric", month: "long" } : { day: "numeric", month: "long" });
+function conges(site, now = new Date()) {
+  const debut = ymd(site.conges_debut), fin = ymd(site.conges_fin);
+  if (!debut || !fin || fin < debut) return null;
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  if (today > fin || today < new Date(debut.getFullYear(), debut.getMonth(), debut.getDate() - 14)) return null;
+  let reouv = new Date(fin);
+  for (let i = 0; i < 7; i++) { reouv.setDate(reouv.getDate() + 1); const h = site.horaires.find(x => x.jour === DAYS[reouv.getDay()]); if (h && /\dh/.test(h.matin + h.apres_midi)) break; }
+  return { ferme: today >= debut, debut, fin, reouv };
+}
+function congesTexte(c) {
+  return (c.ferme ? `Le cabinet est fermé pour congés jusqu'au ${frDate(c.fin)} inclus.` : `Le cabinet sera fermé pour congés du ${frDate(c.debut)} au ${frDate(c.fin)} inclus.`) + ` Réouverture le ${frDate(c.reouv, true)}.`;
+}
+
 function openNow(site) {
+  if (conges(site)?.ferme) return false;
   const now = new Date(), day = site.horaires.find(h => h.jour === DAYS[now.getDay()]);
   if (!day) return null;
   const mins = now.getHours() * 60 + now.getMinutes();
@@ -66,7 +83,9 @@ function chrome(site, page, opts = {}) {
   const pl = document.querySelector(".progress-line");
   const prog = () => { const h = document.documentElement.scrollHeight - innerHeight; const r = h > 40 ? Math.min(1, scrollY / h) : 0; pl.firstChild.style.transform = `scaleX(${r})`; pl.classList.toggle("done", r > .99); };
   addEventListener("scroll", prog, { passive: true }); addEventListener("resize", prog); setTimeout(prog, 300);
+  const cg = conges(site);
   document.body.insertAdjacentHTML("afterbegin",
+    (cg ? `<div class="bandeau">${esc(congesTexte(cg))}${site.conges_texte ? " " + esc(site.conges_texte) : ""} <a href="urgence.html" style="color:inherit;text-decoration:underline">En cas d'urgence</a></div>` : "") +
     (site.bandeau_actif && site.bandeau_texte ? `<div class="bandeau">${esc(site.bandeau_texte)}</div>` : "") +
     `<header class="site"><div class="wrap">
       <a class="logo" href="index.html"><img src="img/logo.png" alt="" class="logo-img" width="64" height="28"><span class="logo-txt"><b>Dr Laurent Subiger</b><span>Ophtalmologue · Belfort</span></span></a>
@@ -103,7 +122,7 @@ function fill(site) {
   const tb = $("#horaires");
   if (tb) tb.innerHTML = site.horaires.map(h => `<tr class="${h.jour === DAYS[new Date().getDay()] ? "today" : ""}"><td>${esc(h.jour)}</td><td>${esc(h.matin)}</td><td>${esc(h.apres_midi)}</td></tr>`).join("");
   const st = $("#status");
-  if (st) { const o = openNow(site); st.classList.add(o ? "open" : "closed"); st.textContent = o ? "Le secrétariat est joignable maintenant" : "Le cabinet est fermé en ce moment"; }
+  if (st) { const o = openNow(site); st.classList.add(o ? "open" : "closed"); const cg = conges(site); st.textContent = o ? "Le secrétariat est joignable maintenant" : cg?.ferme ? `Cabinet en congés · réouverture le ${frDate(cg.reouv, true)}` : "Le cabinet est fermé en ce moment"; }
 }
 
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
@@ -341,7 +360,7 @@ function contactForm(site) {
       const j = await r.json();
       if (!j.success) throw new Error(j.message);
       f.hidden = true;
-      out.innerHTML = `<div class="res conseil"><h3>Merci, votre demande est bien envoyée</h3><p>Nathalie vous rappellera au ${esc(d.telephone)} dès que possible, aux heures d'ouverture du cabinet.</p></div>`;
+      out.innerHTML = `<div class="res conseil"><h3>Merci, votre demande est bien envoyée</h3><p>Nathalie vous rappellera au ${esc(d.telephone)} ${conges(site)?.ferme ? `dès la réouverture du cabinet, le ${frDate(conges(site).reouv, true)}` : "dès que possible, aux heures d'ouverture du cabinet"}.</p></div>`;
     } catch (err) {
       btn.disabled = false; btn.textContent = "Envoyer ma demande";
       out.innerHTML = `<div class="res urgent"><h3>L'envoi n'a pas fonctionné</h3><p>Merci d'appeler directement le cabinet au <a href="${telHref(site.telephone)}">${esc(site.telephone)}</a>.</p></div>`;

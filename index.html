@@ -116,6 +116,7 @@
 <script>
 function todayHours(site) {
   const el = document.getElementById("today-h"); if (!el || !site.horaires) return;
+  const cg = conges(site); if (cg?.ferme) { el.textContent = "Fermé pour congés jusqu'au " + frDate(cg.fin); return; }
   const ok = v => v && !/ferm/i.test(v);
   const d = new Date().getDay(), h = site.horaires.find(x => x.jour === DAYS[d]);
   const parts = h ? [h.matin, h.apres_midi].filter(ok) : [];
