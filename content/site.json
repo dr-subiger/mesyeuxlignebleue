@@ -4,6 +4,9 @@
   "adresse": "2 rue du Peintre Baumann",
   "ville": "90000 Belfort",
   "bandeau_actif": false,
+  "conges_debut": "",
+  "conges_fin": "",
+  "conges_texte": "",
   "bandeau_texte": "Le cabinet sera fermé du 22 au 31 décembre. Réouverture le mardi 2 janvier.",
   "horaires": [
     { "jour": "Lundi", "matin": "Fermé", "apres_midi": "" },
