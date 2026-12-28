@@ -43,6 +43,9 @@ collections:
         fields:
           - { label: "Afficher le bandeau d'information en haut du site", name: bandeau_actif, widget: boolean }
           - { label: "Texte du bandeau (ex. fermeture pour congés)", name: bandeau_texte, widget: string, required: false }
+          - { label: "Congés : premier jour de fermeture", name: conges_debut, widget: datetime, format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", time_format: false, required: false, default: "", hint: "Le bandeau s'affiche 14 jours avant et disparaît seul après le dernier jour. Pendant les congés, le site indique le secrétariat fermé." }
+          - { label: "Congés : dernier jour de fermeture", name: conges_fin, widget: datetime, format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", time_format: false, required: false, default: "", hint: "Si le lendemain est férié, mettez ce jour férié comme dernier jour." }
+          - { label: "Congés : message complémentaire (optionnel)", name: conges_texte, widget: string, required: false, hint: "Ex. : Le Dr X assure le remplacement au 03 …" }
           - { label: "Téléphone", name: telephone, widget: string }
           - label: "Horaires"
             name: horaires
