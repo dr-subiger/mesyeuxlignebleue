@@ -86,8 +86,7 @@ function chrome(site, page, opts = {}) {
   const cg = conges(site);
   document.body.insertAdjacentHTML("afterbegin",
     (cg ? `<div class="bandeau">${esc(congesTexte(cg))}${site.conges_texte ? " " + esc(site.conges_texte) : ""} <a href="urgence.html" style="color:inherit;text-decoration:underline">En cas d'urgence</a></div>` : "") +
-    (site.bandeau_actif && site.bandeau_texte ? `<div class="bandeau">${esc(site.bandeau_texte)}</div>` : "") +
-    `<header class="site"><div class="wrap">
+    `<header class="site">${site.bandeau_actif && site.bandeau_texte ? `<div class="bandeau bandeau-info" role="status">${esc(site.bandeau_texte)}</div>` : ""}<div class="wrap">
       <a class="logo" href="index.html"><img src="img/logo.png" alt="" class="logo-img" width="64" height="28"><span class="logo-txt"><b>Dr Laurent Subiger</b><span>Ophtalmologue · Belfort</span></span></a>
       ${opts.noFooter ? `<a href="urgence.html" class="urg-head">Urgence</a>` : `<nav class="main" id="nav">${nav}</nav>`}
       <button class="confort-btn" id="confort" aria-pressed="false" title="Agrandir le texte et augmenter le contraste">Aa <span>Confort de lecture</span></button>

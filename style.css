@@ -566,7 +566,7 @@ main h1{font-weight:500;letter-spacing:-.01em}
 .form .chips input,.form .consent input{width:18px;height:18px}
 .form .chips input{position:absolute;opacity:0;width:1px;height:1px}
 .scene{overflow:hidden}
-html,body{overflow-x:hidden}
+html,body{overflow-x:clip}
 
 /* page Accès */
 .acces-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:start;margin-top:1.5rem}
@@ -670,3 +670,6 @@ header.site .logo{flex:none}
 .logo-txt b,.logo-txt>span{white-space:nowrap}
 @media (max-width:1560px){header.site .logo-txt>span{display:none}}
 @media (max-width:1360px) and (min-width:901px){.confort-btn span{display:none}}
+/* bandeau d'annonce importante : rouge, fixé en haut avec l'en-tête */
+.bandeau-info{background:#C62828;font-weight:700;font-size:15px;line-height:1.35;padding:.6rem 1rem}
+body.hub header.site{position:relative}
